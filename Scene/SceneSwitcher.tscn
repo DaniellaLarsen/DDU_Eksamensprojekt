@@ -1,0 +1,15 @@
+[gd_scene load_steps=3 format=3 uid="uid://53qwlew5fkhd"]
+
+[ext_resource type="Script" uid="uid://djmg3vhbg7aub" path="res://Script/SceneSwitcher.cs" id="1_htpmh"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_b2x0p"]
+radius = 7.0
+
+[node name="SceneSwitcher" type="Area2D"]
+script = ExtResource("1_htpmh")
+TargetScenePath = "uid://blyaam281t8j6"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CircleShape2D_b2x0p")
+
+[connection signal="body_entered" from="." to="." method="OnBodyEntered"]

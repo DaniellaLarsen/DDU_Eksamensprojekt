@@ -1,0 +1,82 @@
+[gd_scene load_steps=4 format=3 uid="uid://0w478fml4hlm"]
+
+[ext_resource type="Script" uid="uid://xd38ephlc3xk" path="res://Script/MainMenu.cs" id="1_c6fb4"]
+[ext_resource type="Texture2D" uid="uid://bpwumxh1i5yrn" path="res://Assets/pixel-art-landscape-pine-forest-mountains-8-bit-vector-background_360488-709.png" id="2_6o0c3"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_d4yab"]
+texture = ExtResource("2_6o0c3")
+
+[node name="Main Menu" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_c6fb4")
+
+[node name="BackGround" type="Panel" parent="."]
+modulate = Color(0.489622, 0.489622, 0.489622, 1)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxTexture_d4yab")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="."]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -206.0
+offset_top = -12.0
+offset_right = 212.0
+offset_bottom = 176.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 15
+
+[node name="PlayButton" type="Button" parent="VBoxContainer"]
+texture_filter = 1
+layout_mode = 2
+theme_override_font_sizes/font_size = 40
+text = "PLAY GAME"
+
+[node name="QuitGame" type="Button" parent="VBoxContainer"]
+texture_filter = 1
+layout_mode = 2
+theme_override_font_sizes/font_size = 40
+text = "QUIT GAME"
+
+[node name="HowToPlay" type="Button" parent="VBoxContainer"]
+texture_filter = 1
+layout_mode = 2
+theme_override_font_sizes/font_size = 40
+text = "HOW TO PLAY"
+
+[node name="GameName" type="Label" parent="."]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -392.0
+offset_top = 140.0
+offset_right = 392.0
+offset_bottom = 252.0
+grow_horizontal = 2
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
+theme_override_constants/paragraph_spacing = 0
+theme_override_constants/shadow_offset_x = 2
+theme_override_constants/shadow_offset_y = 6
+theme_override_font_sizes/font_size = 60
+text = "Ｕｎｂｏｕｎｄ    Ｌｏｇｉｃ"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[connection signal="pressed" from="VBoxContainer/PlayButton" to="." method="OnStartPressed"]
+[connection signal="pressed" from="VBoxContainer/QuitGame" to="." method="OnExitPressed"]
+[connection signal="pressed" from="VBoxContainer/HowToPlay" to="." method="HowToPlayButton"]

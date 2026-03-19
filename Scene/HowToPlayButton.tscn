@@ -1,0 +1,85 @@
+[gd_scene load_steps=4 format=3 uid="uid://curyqgm2rjg0g"]
+
+[ext_resource type="Script" uid="uid://dgi5ckxq7lpca" path="res://Script/HowToPlayButton.cs" id="1_oyisq"]
+[ext_resource type="Texture2D" uid="uid://bpwumxh1i5yrn" path="res://Assets/pixel-art-landscape-pine-forest-mountains-8-bit-vector-background_360488-709.png" id="2_pqnfa"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_oyisq"]
+texture = ExtResource("2_pqnfa")
+
+[node name="HowToPlayButton" type="Node2D"]
+script = ExtResource("1_oyisq")
+
+[node name="BackGround" type="Panel" parent="."]
+modulate = Color(0.489622, 0.489622, 0.489622, 1)
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_right = 1152.0
+offset_bottom = 648.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxTexture_oyisq")
+
+[node name="BackButton" type="Button" parent="."]
+texture_filter = 1
+offset_left = 460.0
+offset_top = 503.0
+offset_right = 694.0
+offset_bottom = 544.0
+theme_override_font_sizes/font_size = 40
+text = "BACK"
+
+[node name="GameName" type="Label" parent="."]
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = 179.0
+offset_top = 17.0
+offset_right = 963.0
+offset_bottom = 129.0
+grow_horizontal = 2
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
+theme_override_constants/paragraph_spacing = 0
+theme_override_constants/shadow_offset_x = 2
+theme_override_constants/shadow_offset_y = 6
+theme_override_font_sizes/font_size = 60
+text = "Ｕｎｂｏｕｎｄ    Ｌｏｇｉｃ"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="GameControls" type="Label" parent="."]
+offset_left = 196.0
+offset_top = 147.0
+offset_right = 504.0
+offset_bottom = 600.0
+theme_override_font_sizes/font_size = 25
+text = "GAME CONTROLS
+
+W          WALK UP
+S           WALK BACK
+A           WALK LEFT
+D           WALK RIGHT
+
+E           INTERACT
+
+
+
+"
+
+[node name="TheGame" type="Label" parent="."]
+offset_left = 553.0
+offset_top = 150.0
+offset_right = 1117.0
+offset_bottom = 603.0
+theme_override_font_sizes/font_size = 25
+text = "THE GAME
+
+OPEN WORLD
+CHOOSE EITHER RIGHT OR WRONG
+
+NARRATOR WILL FOLLOW YOUR CHOSEN PATH
+
+
+"
+
+[connection signal="pressed" from="BackButton" to="." method="ButtonPressedBack"]

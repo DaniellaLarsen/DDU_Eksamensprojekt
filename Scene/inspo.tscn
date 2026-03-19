@@ -1,0 +1,10 @@
+[gd_scene load_steps=2 format=3 uid="uid://ce61nqe3ia5su"]
+
+[ext_resource type="Texture2D" uid="uid://n51705s72jg1" path="res://Assets/The Fan-tasy Tileset (Free) 1.5.3/The Fan-tasy Tileset (Free)/Art/Rocks/Beginning Fields.png" id="1_dd5al"]
+
+[node name="Inspo" type="Node2D"]
+
+[node name="BeginningFields" type="Sprite2D" parent="."]
+position = Vector2(436, 330)
+scale = Vector2(1.16719, 1.17344)
+texture = ExtResource("1_dd5al")
