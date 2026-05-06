@@ -1,0 +1,8 @@
+~ start
+Edmund: Hello there. Can you do me a favour and buy me a pie from the local shop? 
+- Hello sir, yes of course. 
+	Edmund: Oh perfect. I'll pay you when you return. :)
+- Hi? No, i don't wanna.
+	Edmund: I see, it's fine...
+- Leave without saying a word. => END
+=> END

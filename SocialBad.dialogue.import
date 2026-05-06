@@ -1,0 +1,16 @@
+[remap]
+
+importer="dialogue_manager"
+importer_version=15
+type="Resource"
+uid="uid://c8fijjgdqxbrx"
+path="res://.godot/imported/SocialBad.dialogue-c1c801222e1411b9ac3eb49bd95e3048.tres"
+
+[deps]
+
+source_file="res://SocialBad.dialogue"
+dest_files=["res://.godot/imported/SocialBad.dialogue-c1c801222e1411b9ac3eb49bd95e3048.tres"]
+
+[params]
+
+defaults=true

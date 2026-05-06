@@ -1,0 +1,16 @@
+[remap]
+
+importer="dialogue_manager"
+importer_version=15
+type="Resource"
+uid="uid://df6dp1m2edq8h"
+path="res://.godot/imported/VillageSign.dialogue-cf6a798c7b44881f8b84ce9880fcce1c.tres"
+
+[deps]
+
+source_file="res://Dialogue/VillageSign.dialogue"
+dest_files=["res://.godot/imported/VillageSign.dialogue-cf6a798c7b44881f8b84ce9880fcce1c.tres"]
+
+[params]
+
+defaults=true

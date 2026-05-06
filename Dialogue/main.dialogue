@@ -1,0 +1,10 @@
+~ start
+Billie: [[Hi!|Hello!|Howdy!]], are you new here?
+- Yes, i just moved here.
+	do giv_point(15)
+	Billie: Oh it's lovely to meet you! Welcome to town :)
+- Obviously i'm new here? 
+	do giv_point(-15)
+	Billie: .. Uh, have a good day..
+- Leave. => END
+=> END

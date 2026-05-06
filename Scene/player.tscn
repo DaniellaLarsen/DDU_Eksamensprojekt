@@ -1,12 +1,14 @@
-[gd_scene load_steps=34 format=3 uid="uid://b7yfvrj3jmjdx"]
+[gd_scene load_steps=36 format=3 uid="uid://b7yfvrj3jmjdx"]
 
 [ext_resource type="Texture2D" uid="uid://b7uxj0425ceaq" path="res://Assets/16x16/16x16 Idle-Sheet.png" id="1_kelma"]
-[ext_resource type="Script" uid="uid://bgtsdjjby2u52" path="res://Script/Player.cs" id="1_xa75v"]
 [ext_resource type="Texture2D" uid="uid://cnnct42jc05oj" path="res://Assets/16x16/16x16 Walk-Sheet.png" id="3_58ae2"]
-[ext_resource type="Script" uid="uid://2l0x7hp5ktoq" path="res://Script/Narrator.cs" id="4_ivevv"]
-[ext_resource type="Texture2D" uid="uid://c5wmj54yo3w48" path="res://BarBagrund.tres" id="5_r6jsd"]
+[ext_resource type="Script" uid="uid://bgtsdjjby2u52" path="res://Script/Player.cs" id="4_ivevv"]
 [ext_resource type="Texture2D" uid="uid://bw2dj4of6j0n0" path="res://BarFyld.tres" id="6_p6qlh"]
 [ext_resource type="Script" uid="uid://d2luff21yof2k" path="res://Script/SocialBar.cs" id="7_p6qlh"]
+[ext_resource type="Script" uid="uid://bwbnxobwnvx6b" path="res://Scene/DialogueEffects.cs" id="8_2sw5t"]
+[ext_resource type="AudioStream" uid="uid://ers3wttroerf" path="res://SoundEffect/WoodWalking.mp3" id="9_c68nv"]
+[ext_resource type="Script" uid="uid://ch54ti8wk2wfq" path="res://Scene/GoldLabel.cs" id="9_ij4jb"]
+[ext_resource type="AudioStream" uid="uid://bb0165s5hxmeu" path="res://SoundEffect/GrassWalk.mp3" id="10_c68nv"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_kelma"]
 size = Vector2(11, 3.375)
@@ -213,8 +215,9 @@ animations = [{
 }]
 
 [node name="Player" type="CharacterBody2D" groups=["Player"]]
+z_index = 4
 y_sort_enabled = true
-script = ExtResource("1_xa75v")
+script = ExtResource("4_ivevv")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
 position = Vector2(0, -2)
@@ -224,51 +227,72 @@ shape = SubResource("RectangleShape2D_kelma")
 texture_filter = 1
 position = Vector2(0, -10)
 sprite_frames = SubResource("SpriteFrames_r6jsd")
-animation = &"IdleBack"
+animation = &"WalkFront"
 autoplay = "IdleFront"
+frame = 1
+frame_progress = 0.113764
 
 [node name="Camera2D" type="Camera2D" parent="."]
-zoom = Vector2(3.3, 3.3)
+zoom = Vector2(3, 3)
 
 [node name="CanvasLayer" type="CanvasLayer" parent="Camera2D"]
-script = ExtResource("4_ivevv")
-
-[node name="PanelContainer" type="PanelContainer" parent="Camera2D/CanvasLayer"]
-anchors_preset = 7
-anchor_left = 0.5
-anchor_top = 1.0
-anchor_right = 0.5
-anchor_bottom = 1.0
-offset_left = -254.0
-offset_top = -118.0
-offset_right = 245.0
-grow_horizontal = 2
-grow_vertical = 0
-
-[node name="Label" type="Label" parent="Camera2D/CanvasLayer"]
-offset_left = 332.0
-offset_top = 548.0
-offset_right = 808.0
-offset_bottom = 634.0
-text = "WELCOME TO THE GAME, PLAYER"
-
-[node name="RichTextLabel" type="RichTextLabel" parent="Camera2D/CanvasLayer"]
-offset_left = -76.0
-offset_top = 28.0
-offset_right = 66.0
-offset_bottom = 58.0
 
 [node name="SocialBar" type="TextureProgressBar" parent="Camera2D/CanvasLayer"]
-anchors_preset = 2
+anchors_preset = -1
 anchor_top = 1.0
+anchor_right = 0.032
 anchor_bottom = 1.0
-offset_top = -29.0
-offset_right = 324.0
-offset_bottom = 3.0
+offset_left = 11.0
+offset_top = -635.0
+offset_right = 224.136
+offset_bottom = -605.0
 grow_vertical = 0
 min_value = -100.0
-value = 50.0
-texture_under = ExtResource("5_r6jsd")
 texture_progress = ExtResource("6_p6qlh")
 tint_progress = Color(0.498039, 0.0941176, 0.196078, 1)
 script = ExtResource("7_p6qlh")
+ColorBad = Color(0.873076, 0.342741, 0.0998124, 1)
+
+[node name="HUD" type="Control" parent="Camera2D/CanvasLayer"]
+layout_mode = 3
+anchors_preset = 0
+offset_left = 1089.0
+offset_top = 15.0
+offset_right = 1129.0
+offset_bottom = 55.0
+
+[node name="GoldLabel" type="Label" parent="Camera2D/CanvasLayer/HUD"]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 23.0
+
+[node name="HotBar" type="HBoxContainer" parent="Camera2D/CanvasLayer/HUD"]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="PieIcon" type="TextureRect" parent="Camera2D/CanvasLayer/HUD"]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="Label" type="Label" parent="."]
+offset_left = 906.0
+offset_top = 14.0
+offset_right = 1142.0
+offset_bottom = 180.0
+script = ExtResource("9_ij4jb")
+
+[node name="DialogueEffects" type="Node" parent="."]
+script = ExtResource("8_2sw5t")
+
+[node name="WoodWalking" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("9_c68nv")
+volume_db = -3.467
+pitch_scale = 1.27
+
+[node name="GrassWalk" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("10_c68nv")
+volume_db = 1.5
+
+[connection signal="SocialImpact" from="DialogueEffects" to="Camera2D/CanvasLayer/SocialBar" method="AdjustSocialStatus"]

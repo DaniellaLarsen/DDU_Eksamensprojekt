@@ -1,0 +1,16 @@
+[remap]
+
+importer="dialogue_manager"
+importer_version=15
+type="Resource"
+uid="uid://ccfhfcrdfstd6"
+path="res://.godot/imported/SocialGood.dialogue-a75320ead17fd08cadd1f73800dcbe81.tres"
+
+[deps]
+
+source_file="res://SocialGood.dialogue"
+dest_files=["res://.godot/imported/SocialGood.dialogue-a75320ead17fd08cadd1f73800dcbe81.tres"]
+
+[params]
+
+defaults=true

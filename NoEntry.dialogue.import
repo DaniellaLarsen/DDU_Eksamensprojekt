@@ -1,0 +1,16 @@
+[remap]
+
+importer="dialogue_manager"
+importer_version=15
+type="Resource"
+uid="uid://clb2lbuorxpcb"
+path="res://.godot/imported/NoEntry.dialogue-4d124baf2ad6fb2e8d3340fae32f14df.tres"
+
+[deps]
+
+source_file="res://NoEntry.dialogue"
+dest_files=["res://.godot/imported/NoEntry.dialogue-4d124baf2ad6fb2e8d3340fae32f14df.tres"]
+
+[params]
+
+defaults=true

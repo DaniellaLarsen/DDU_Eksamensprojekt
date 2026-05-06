@@ -1,0 +1,16 @@
+[remap]
+
+importer="dialogue_manager"
+importer_version=15
+type="Resource"
+uid="uid://b8aj0tivvmjwy"
+path="res://.godot/imported/Matt.dialogue-63824862cb35f6fe03941e6baed77e2f.tres"
+
+[deps]
+
+source_file="res://Matt.dialogue"
+dest_files=["res://.godot/imported/Matt.dialogue-63824862cb35f6fe03941e6baed77e2f.tres"]
+
+[params]
+
+defaults=true

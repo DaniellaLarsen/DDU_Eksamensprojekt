@@ -14,7 +14,7 @@ public partial class MainMenu : Control
 
 	private void OnStartPressed()
 	{
-		GetTree().ChangeSceneToFile("res://Scene/HouseInside.tscn");
+		GetTree().ChangeSceneToFile("res://Scene/StartScreen.tscn");
 	}
 
 	private void OnExitPressed()

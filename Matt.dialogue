@@ -1,0 +1,13 @@
+~ start
+Matt: Have you meet our two cows yet? They're super friendly.
+- They smell...
+	do giv_point(-10)
+	Matt: That's true, but no one is perfect, right?
+	- No, i'm perfect though?
+		do giv_point(-10)
+	- Of course not, we're all speciel in our own way.
+		do giv_point(10)
+- Oh how cute. 
+	do giv_point(20)
+	Matt: :)
+=> END

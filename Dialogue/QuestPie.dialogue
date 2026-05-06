@@ -1,0 +1,20 @@
+~ start
+if PlayerStats.EdmundQuestFinished
+	Edmund: Oh thank you again, it tastes incredible.
+	=> END
+
+if PlayerStats.HasPie
+	Emund: Amazing, you got the pie. 
+	do PlayerStats.Instance.AdjustGold(5)
+	set PlayerStats.Haspie = false
+	set PlayerStats.EdmundQuestFinished = true
+=> END
+
+Edmund: Hi, i'm really hungry. Could you grab me a pie from the bakery?
+- Yes
+	do PlayerStats.Instance.StartEdmundQuest()
+	Edmund: I'll wait here. 
+- No
+	Edmund: Oh.. I understand. 
+	do giv_point(-15)
+=> END

@@ -1,0 +1,9 @@
+~ start
+Mollie: [Hey there!|Hello|What's up?], the weather is amazing today! Don't you think?
+- Hell no. 
+	do giv_point(-20)
+	Mollie: Oh uh.. Sorry.
+- Yes it is!
+	do giv_point(15)
+	Mollie: Have a great day! :)
+=> END

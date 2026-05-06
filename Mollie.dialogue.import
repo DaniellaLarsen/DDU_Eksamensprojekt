@@ -1,0 +1,16 @@
+[remap]
+
+importer="dialogue_manager"
+importer_version=15
+type="Resource"
+uid="uid://dp3v8gxf0cgby"
+path="res://.godot/imported/Mollie.dialogue-75f0169b3c5915cb01782ff56150bffc.tres"
+
+[deps]
+
+source_file="res://Mollie.dialogue"
+dest_files=["res://.godot/imported/Mollie.dialogue-75f0169b3c5915cb01782ff56150bffc.tres"]
+
+[params]
+
+defaults=true

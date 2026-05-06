@@ -1,0 +1,9 @@
+~ start
+James: It's nice to finally see you, new one. What do you think of this place so far?
+- It's hidious.. 
+	do giv_point(-20)
+	James: That's not very kind.. Maybe you'll change your mind. 
+- It's lovely!
+	do giv_point(15)
+	James: That's amazing to hear! We're very glad to have you here. 
+=> END

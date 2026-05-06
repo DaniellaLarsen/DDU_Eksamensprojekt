@@ -1,0 +1,16 @@
+[remap]
+
+importer="dialogue_manager"
+importer_version=15
+type="Resource"
+uid="uid://bon21vn1j0tsb"
+path="res://.godot/imported/GoodEnding.dialogue-5d40eb3978a3d1f54ed4c158a07700cf.tres"
+
+[deps]
+
+source_file="res://GoodEnding.dialogue"
+dest_files=["res://.godot/imported/GoodEnding.dialogue-5d40eb3978a3d1f54ed4c158a07700cf.tres"]
+
+[params]
+
+defaults=true

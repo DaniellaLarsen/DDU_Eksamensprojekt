@@ -1,0 +1,16 @@
+[remap]
+
+importer="dialogue_manager"
+importer_version=15
+type="Resource"
+uid="uid://78awmtqscjax"
+path="res://.godot/imported/QuestPie.dialogue-f12a6963079d1c62eef5ebd894d874f0.tres"
+
+[deps]
+
+source_file="res://Dialogue/QuestPie.dialogue"
+dest_files=["res://.godot/imported/QuestPie.dialogue-f12a6963079d1c62eef5ebd894d874f0.tres"]
+
+[params]
+
+defaults=true

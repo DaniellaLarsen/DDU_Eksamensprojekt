@@ -1,0 +1,16 @@
+[remap]
+
+importer="dialogue_manager"
+importer_version=15
+type="Resource"
+uid="uid://cal5afdl2wxw2"
+path="res://.godot/imported/James.dialogue-363cca1d1e8c40cf5c2cbf8b919eb267.tres"
+
+[deps]
+
+source_file="res://James.dialogue"
+dest_files=["res://.godot/imported/James.dialogue-363cca1d1e8c40cf5c2cbf8b919eb267.tres"]
+
+[params]
+
+defaults=true

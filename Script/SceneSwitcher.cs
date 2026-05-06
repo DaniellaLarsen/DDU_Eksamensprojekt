@@ -36,20 +36,20 @@ public string TargetScenePath { get; set; }
 
 	private void OnBodyEntered(Node2D body)
 {
-	
-	if (body.Name.ToString().ToLower().Contains("player")) 
+	// Tjekker om den krop der træder ind er i gruppen "Player"
+	if (body.IsInGroup("Player")) 
 	{
 		_isPlayerInside = true;
 	}
 }
 
-	private void OnBodyExited(Node2D body)
+private void OnBodyExited(Node2D body)
+{
+	if (body.IsInGroup("Player"))
 	{
-		if (body.IsInGroup("Player") || body.Name == "Player")
-		{
-			_isPlayerInside = false;
-		}
+		_isPlayerInside = false;
 	}
+}
 
 	private void ChangeToScene(string scenePath)
 	{

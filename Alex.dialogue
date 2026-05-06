@@ -1,0 +1,11 @@
+~ start
+Alex: Hi there!
+- Hey
+	Alex: How are you feeling today?
+	- Pretty well, thanks. 
+		Alex: Good! That's important. Well, continue a good day.
+		do giv_point(15)
+	- Could be better. I'm stuck here so..
+		Alex: ...
+		do giv_point(-15)
+=> END

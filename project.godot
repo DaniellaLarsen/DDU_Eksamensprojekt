@@ -18,17 +18,40 @@ config/icon="res://icon.svg"
 [autoload]
 
 GameManager="*res://Script/GameManager.cs"
+DialogueManager="*res://addons/dialogue_manager/dialogue_manager.gd"
+MyGlobal="*res://Script/MyGlobal.cs"
+Inventory="*res://Script/Inventory.cs"
+Music="*res://Scene/SoundAllAround.tscn"
+DialogueSignal="*res://Script/DialogueSignal.cs"
+EscTabMenu="*res://Scene/esctab.tscn"
+
+[dialogue_manager]
+
+runtime/advanced/uses_dotnet=true
+
+[display]
+
+window/size/mode=3
+window/stretch/mode="canvas_items"
+window/stretch/aspect="keep_width"
 
 [dotnet]
 
 project/assembly_name="Eksamensprojekt"
 
+[editor_plugins]
+
+enabled=PackedStringArray("res://addons/dialogue_manager/plugin.cfg")
+
 [file_customization]
 
 folder_colors={
-"res://Assets/": "yellow",
+"res://Assets/": "gray",
+"res://Dialogue/": "red",
 "res://Scene/": "pink",
-"res://Script/": "blue"
+"res://Script/": "blue",
+"res://SoundEffect/": "purple",
+"res://addons/": "green"
 }
 
 [input]
@@ -38,6 +61,10 @@ EnterHouse={
 "events": [Object(InputEventKey,"resource_local_to_scene":false,"resource_name":"","device":0,"window_id":0,"alt_pressed":false,"shift_pressed":false,"ctrl_pressed":false,"meta_pressed":false,"pressed":false,"keycode":0,"physical_keycode":69,"key_label":0,"unicode":0,"location":0,"echo":false,"script":null)
 ]
 }
+
+[internationalization]
+
+locale/translations_pot_files=PackedStringArray("res://Dialogue/main.dialogue", "res://Quest.dialogue", "res://Dialogue/QuestPie.dialogue", "res://Dialogue/Shop.dialogue", "res://Dialogue/Door.dialogue", "res://Dialogue/World-start.dialogue", "res://Dialogue/VillageSign.dialogue", "res://Dialogue/Welcome.dialogue", "res://Border.dialogue", "res://SocialGood.dialogue", "res://SocialBad.dialogue", "res://NoEntry.dialogue", "res://BadEnding.dialogue", "res://GoodEnding.dialogue", "res://Mollie.dialogue", "res://James.dialogue", "res://Matt.dialogue", "res://Alex.dialogue")
 
 [rendering]
 

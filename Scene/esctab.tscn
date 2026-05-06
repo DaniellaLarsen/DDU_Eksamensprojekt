@@ -1,0 +1,63 @@
+[gd_scene load_steps=2 format=3 uid="uid://c85cadu2i3ae5"]
+
+[ext_resource type="Script" uid="uid://d0oh7hls1dmul" path="res://Scene/Esctab.cs" id="1_w6amv"]
+
+[node name="ESCTAB" type="CanvasLayer"]
+process_mode = 3
+visible = false
+script = ExtResource("1_w6amv")
+
+[node name="ColorRect" type="ColorRect" parent="."]
+offset_right = 1151.0
+offset_bottom = 651.0
+color = Color(0.678431, 0.878431, 0.843137, 0.298039)
+
+[node name="BackToGame" type="Button" parent="."]
+offset_left = 271.0
+offset_top = 436.0
+offset_right = 511.0
+offset_bottom = 507.0
+theme_override_font_sizes/font_size = 20
+text = "BACK TO THE GAME"
+
+[node name="ExitGame" type="Button" parent="."]
+offset_left = 699.0
+offset_top = 438.0
+offset_right = 937.0
+offset_bottom = 509.0
+theme_override_font_sizes/font_size = 20
+text = "EXIT GAME"
+
+[node name="Label" type="Label" parent="."]
+offset_left = 248.0
+offset_top = 173.0
+offset_right = 791.0
+offset_bottom = 352.0
+text = "NARRATOR WILL FOLLOW YOUR PATH
+
+CHOICES HAVE ACTIONS
+
+SOCIALBAR AT TOP CORNER TO SEE YOUR REPUTATION IN THE VLLAGE
+
+"
+
+[node name="GameName" type="Label" parent="."]
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -387.0
+offset_top = 10.0
+offset_right = 397.0
+offset_bottom = 122.0
+grow_horizontal = 2
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
+theme_override_constants/paragraph_spacing = 0
+theme_override_constants/shadow_offset_x = 2
+theme_override_constants/shadow_offset_y = 6
+theme_override_font_sizes/font_size = 60
+text = "Ｕｎｂｏｕｎｄ    Ｌｏｇｉｃ"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[connection signal="pressed" from="BackToGame" to="." method="BackToGame"]
+[connection signal="pressed" from="ExitGame" to="." method="ExitGame"]

@@ -1,0 +1,11 @@
+~ start
+Cindy: Hello there! Could i interest you in my newly baked apple pie?
+- Yes
+	Cindy: Lovely! I'll be right back, i'll go grab it for you.
+	- Steal apple pie.
+		do giv_point(-25)
+	- Buy apple pie (4 gold)
+		Cindy: Thank you!
+- No
+	Cindy: Oh that's okay. Good day!
+=> END

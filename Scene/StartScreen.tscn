@@ -1,0 +1,44 @@
+[gd_scene load_steps=2 format=3 uid="uid://bhbdhdr7x41je"]
+
+[ext_resource type="Script" uid="uid://m6lvax8h3o08" path="res://StartScreen.cs" id="1_ktmay"]
+
+[node name="StartScreen" type="Node2D"]
+script = ExtResource("1_ktmay")
+
+[node name="Panel" type="Panel" parent="."]
+offset_right = 1168.0
+offset_bottom = 656.0
+
+[node name="Label" type="Label" parent="."]
+texture_filter = 1
+offset_left = 376.0
+offset_top = 152.0
+offset_right = 1021.0
+offset_bottom = 591.0
+theme_override_font_sizes/font_size = 18
+text = "Welcome, player.
+I'm excited to follow along your new path.
+
+Keep an eye on your socialbar in the top corner. 
+Your choices will have actions. 
+
+Press continue when you're ready.
+
+Have fun!"
+
+[node name="Continue" type="Button" parent="."]
+offset_left = 592.0
+offset_top = 504.0
+offset_right = 928.0
+offset_bottom = 560.0
+text = "Continue. "
+
+[node name="Back" type="Button" parent="."]
+offset_left = 192.0
+offset_top = 504.0
+offset_right = 528.0
+offset_bottom = 560.0
+text = "Back."
+
+[connection signal="pressed" from="Continue" to="." method="ButtonPressedContinue"]
+[connection signal="pressed" from="Back" to="." method="ButtonPressedBack"]

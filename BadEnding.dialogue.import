@@ -1,0 +1,16 @@
+[remap]
+
+importer="dialogue_manager"
+importer_version=15
+type="Resource"
+uid="uid://ujw62epxm37w"
+path="res://.godot/imported/BadEnding.dialogue-68806e05f22f60c562ea96c8f465d3d6.tres"
+
+[deps]
+
+source_file="res://BadEnding.dialogue"
+dest_files=["res://.godot/imported/BadEnding.dialogue-68806e05f22f60c562ea96c8f465d3d6.tres"]
+
+[params]
+
+defaults=true
