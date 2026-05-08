@@ -1,13 +1,42 @@
 ~ start
-Matt: Have you meet our two cows yet? They're super friendly.
-- They smell...
-	do giv_point(-10)
-	Matt: That's true, but no one is perfect, right?
-	- No, i'm perfect though?
-		do giv_point(-10)
-	- Of course not, we're all speciel in our own way.
+if PlayerStats.SocialPercent >= 80
+	Matt: Ah, there you are! Can't believe how amazing it is for you to stay with us.
+	- I love it here!
+		do giv_point(20)
+	- I hate it here!
+		do giv_point(-20)
+
+elif PlayerStats.SocialPercent >= 60
+	Matt: Hello there!
+	Matt: It's great to see you. Have you met everyone?
+	- Yes, all are so sweet!
+		Matt: Ah that's amazing to hear!
+		do giv_point(15)
+	- No, they're all shitty.
+		Matt: How could you say such thing?
+		do giv_point(-20)
+
+elif PlayerStats.SocialPercent >= 40
+	Matt: What's up?
+	Matt: Have you met the cows yet?
+	- No, but i can smell them.. Ew.
+		do giv_point(-15)
+			Matt: That's mean..
+	- Yes, they're adorable!
+		do giv_point(15)
+
+elif PlayerStats.SocialPercent >= 20
+	Matt: Uh.. Hello?
+	- How are you? :)
+		Matt: You're weird.. But i'm alright, thanks i guess?
 		do giv_point(10)
-- Oh how cute. 
-	do giv_point(20)
-	Matt: :)
+	- Ew. 
+		Matt: Ow..
+		do giv_point(-20)
+
+
+else
+	Matt: Sup.
+
+
 => END

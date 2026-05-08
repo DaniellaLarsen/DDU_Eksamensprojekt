@@ -1,9 +1,75 @@
 ~ start
-James: It's nice to finally see you, new one. What do you think of this place so far?
-- It's hidious.. 
-	do giv_point(-20)
-	James: That's not very kind.. Maybe you'll change your mind. 
-- It's lovely!
-	do giv_point(15)
-	James: That's amazing to hear! We're very glad to have you here. 
+if PlayerStats.JamesQuestActive == true and PlayerStats.HasAnimalFeed == true
+	if PlayerStats.IsFeedPoisoned == true
+		James: Ah, you're back! And you got the mix from Cindy?
+		- [Give poisoned feed]
+		do PlayerStats.HasAnimalFeed = false
+		do PlayerStats.JamesQuestFinished = true
+		James: Thank you ... Wait, something is wrong with the feeding.
+		do PlayerStats.TriggerBadEnding()
+	=> END
+
+if PlayerStats.JamesQuestActive == true and PlayerStats.HasAnimalFeed == true
+	if PlayerStats.IsFeedPoisoned == false
+		James: Is that the fresh grain I smell? Wonderful!
+		- [Give healthy feed]
+			do PlayerStats.HasAnimalFeed = false
+			do PlayerStats.JamesQuestFinished = true
+			do PlayerStats.giv_point(40)
+			do PlayerStats.Gold += 2 
+			James: You're a life saver! My cows will be strong and healthy thanks to you.
+			do PlayerStats.CurrentQuestDescription = "Quest completed: Healthy Cows"
+			do PlayerStats.TriggerGoodEnding()
+	=> END
+
+
+if PlayerStats.SocialPercent >= 100
+	James: My favorite person! You've done so much for this village already.
+	James: Listen, these old bones of mine aren't what they used to be. Would a legend like you mind helping me gather some feed for my animals?
+	- Of course, James! Anything for you.
+		do PlayerStats.JamesQuestActive = true
+		do PlayerStats.CurrentQuestTitle = "Farmer's Helper"
+		do PlayerStats.CurrentQuestDescription = "- Buy animal feed from Cindy"
+		James: You truly are a saint! Bless your heart.
+	- I'm a bit busy right now.
+		James: No worries at all! A hero's work is never done.
+
+elif PlayerStats.SocialPercent >= 75
+	James: Good to see you, traveler! The rumors were right; you are a helpful soul.
+	James: I'm struggling a bit with the heavy sacks today. Could you help an old man get some feed for the livestock?
+	- I'd be happy to help.
+		do PlayerStats.JamesQuestActive = true
+		do PlayerStats.CurrentQuestTitle = "Farmer's Helper"
+		do PlayerStats.CurrentQuestDescription = "- Buy animal feed from Cindy"
+		James: That's very kind of you. My animals will be so happy!
+	- Maybe later, James.
+		James: That's alright, come back if you find the time.
+
+elif PlayerStats.SocialPercent >= 50
+	James: Hello there. You look like a decent sort of person.
+	James: I'm getting too old for this farm work. Do you think you could help me fetch some animal feed?
+	- Sure, I can do that.
+		do PlayerStats.JamesQuestActive = true
+		do PlayerStats.CurrentQuestTitle = "Farmer's Helper"
+		do PlayerStats.CurrentQuestDescription = "- Buy animal feed from Cindy"
+		James: Much appreciated. It's hard work doing it alone.
+	- I can't right now.
+		James: I understand. We've all got chores to do.
+
+elif PlayerStats.SocialPercent >= 25
+	James: I've heard some talk about you... and not much of it was good.
+	James: I need help with the feed, but I'm not sure I can trust you not to mess it up.
+	- I'm just trying to help.
+		do PlayerStats.JamesQuestActive = true
+		do PlayerStats.CurrentQuestTitle = "Farmer's Helper"
+		do PlayerStats.CurrentQuestDescription = "- Buy animal feed from Cindy"
+		James: Hmph. Well, don't prove me wrong then. Go get the feed.
+	- Then do it yourself.
+		James: Exactly what I expected from someone like you.
+
+else
+	James: Get off my land! I don't want your kind near my animals.
+	James: I'd rather let my cows go hungry than take help from a scoundrel like you!
+	=> END
+
 => END

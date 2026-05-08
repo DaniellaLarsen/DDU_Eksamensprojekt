@@ -11,22 +11,7 @@ public partial class DialogueEffects : Node
 		Instance = this;
 	}
 
-public void AddSocial(float amount)
-{
-	GD.Print("Social change: " + amount);
-
-	if (SocialBar.Instance != null)
-	{
-		SocialBar.Instance.AdjustSocialStatus(amount);
-	}
-}
-
-
-	
-	// 1. Definer signalet (Husk 'EventHandler' til sidst i navnet!)
 	[Signal]
 	public delegate void SocialImpactEventHandler(float amount);
 
-	
-	
 }

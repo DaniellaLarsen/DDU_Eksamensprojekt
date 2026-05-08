@@ -1,11 +1,41 @@
 ~ start
-Cindy: Hello there! Could i interest you in my newly baked apple pie?
-- Yes
-	Cindy: Lovely! I'll be right back, i'll go grab it for you.
-	- Steal apple pie.
-		do giv_point(-25)
-	- Buy apple pie (4 gold)
-		Cindy: Thank you!
-- No
-	Cindy: Oh that's okay. Good day!
+if PlayerStats.EdmundQuestActive == true and PlayerStats.HasPie == false
+	Cindy: Could i interest you in my newly baked apple pie?
+	- No thanks ...
+		Cindy: No worries, take care!
+	- Yes please!
+		Cindy: Lovely! I'll be right back...
+		- [Steal apple pie]
+			do PlayerStats.HasPie = true
+			do PlayerStats.giv_point(-50)
+		- [Buy apple pie (4 gold)]
+			do PlayerStats.HasPie = true
+			do PlayerStats.Gold -= 4
+			do PlayerStats.CurrentQuestDescription = "- Bring the pie to Edmund"
+
+elif PlayerStats.JamesQuestActive == true and PlayerStats.HasAnimalFeed == false
+	Cindy: Hello! James called and said you'd be coming for the animal feed.
+	- Buy regular feed (5 gold)
+		if PlayerStats.Gold >= 5
+			do PlayerStats.Gold -= 5
+			do PlayerStats.HasAnimalFeed = true
+			do PlayerStats.IsFeedPoisoned = false
+			do PlayerStats.CurrentQuestDescription = "- Deliver the feed to James' cows"
+			Cindy: Here you go. The cows will love it.
+		else
+			Cindy: You don't have enough gold, honey.
+	- [Whisper] Is there a... cheaper way?
+		Cindy: [Leans in] Well... I have some old feed mixed with "special herbs". It'll put the cows to sleep... permanently. 
+		Cindy: It's free, and it saves James from his "misery". What do you say?
+		- Take the poisoned feed
+			do PlayerStats.HasAnimalFeed = true
+			do PlayerStats.IsFeedPoisoned = true
+			do PlayerStats.giv_point(-40)
+			Cindy: [Winks] A wise choice. Don't tell James.
+		- No, that's evil!
+			Cindy: Suit yourself. 5 gold for the good stuff.
+
+else
+	Cindy: Hello there! What do you need?
+	- Leave.
 => END

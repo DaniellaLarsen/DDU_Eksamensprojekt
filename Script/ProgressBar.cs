@@ -15,10 +15,10 @@ public partial class ProgressBar : Godot.ProgressBar
 
 	public override void _Process(double delta)
 	{
-		// Tjek om Instance overhovedet findes
+
 		if (GameManager.Instance != null)
 		{
-			// Vi tvinger baren til at bevæge sig mod GameManagerens værdi
+
 			float target = GameManager.Instance.MoralScore;
 			Value = Mathf.Lerp((float)Value, target, (float)delta * LerpSpeed);
 		}
@@ -31,7 +31,6 @@ public partial class ProgressBar : Godot.ProgressBar
 		StyleBoxFlat fillStyle = GetThemeStylebox("fill") as StyleBoxFlat;
 		if (fillStyle != null)
 		{
-			// Vi bruger 'Value' (den nuværende position af baren) til at styre farven
 			if (Value > 15) fillStyle.BgColor = Colors.SpringGreen;
 			else if (Value < -15) fillStyle.BgColor = Colors.Crimson;
 			else fillStyle.BgColor = Colors.White;

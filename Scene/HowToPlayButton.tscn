@@ -1364,7 +1364,7 @@ position = Vector2(616.875, 347.25)
 scale = Vector2(2.27824, 2.30099)
 sprite_frames = SubResource("SpriteFrames_pqnfa")
 autoplay = "default"
-frame_progress = 0.765083
+frame_progress = 0.49991
 
 [node name="Panel" type="Panel" parent="."]
 offset_right = 1234.0

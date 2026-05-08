@@ -22,7 +22,7 @@ public partial class Cow : CharacterBody2D
 		_timer = GetNode<Timer>("Timer");
 		_timer.Timeout += OnTimerTimeout;
 		
-		_homePosition = GlobalPosition; // Gemmer hvor koen starter i banen
+		_homePosition = GlobalPosition; 
 		_rng.Randomize();
 		PickNewState();
 	}
@@ -74,7 +74,6 @@ public partial class Cow : CharacterBody2D
 
 		if (_currentState == State.Wander)
 		{
-			// Vælg et tilfældigt punkt baseret på startpositionen + FenceArea
 			float randomX = _rng.RandfRange(FenceArea.Position.X, FenceArea.End.X);
 			float randomY = _rng.RandfRange(FenceArea.Position.Y, FenceArea.End.Y);
 			_targetPosition = _homePosition + new Vector2(randomX, randomY);

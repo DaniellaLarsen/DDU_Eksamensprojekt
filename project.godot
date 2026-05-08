@@ -24,6 +24,8 @@ Inventory="*res://Script/Inventory.cs"
 Music="*res://Scene/SoundAllAround.tscn"
 DialogueSignal="*res://Script/DialogueSignal.cs"
 EscTabMenu="*res://Scene/esctab.tscn"
+PlayerStats="*res://PlayerStats.cs"
+SceneManager="*res://Scene/SceneManager.cs"
 
 [dialogue_manager]
 

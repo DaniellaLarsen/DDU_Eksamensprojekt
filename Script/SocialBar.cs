@@ -7,67 +7,45 @@ public partial class SocialBar : TextureProgressBar
 
 	[Export] public Color ColorBad = Colors.Red;
 	[Export] public Color ColorGood = Colors.Green;
-	[Export] public Color ColorNeutral = Colors.White;
 
 	public override void _Ready()
 	{
 		Instance = this;
-
-		// --- NY KODE: FORBINDELSE TIL SIGNAL BUS ---
-		// Vi finder den globale 'DialogueSignalBus' i projektets rod
-		var signalBus = GetNodeOrNull<DialogueSignal>("/root/DialogueSignal");
+		this.MinValue = 0;
+		this.MaxValue = 100;
 		
-		if (signalBus != null)
-		{
-			// Vi lytter efter signalet 'SocialEffect' og kører 'OnSocialEffectTriggered'
-			signalBus.SocialEffect += OnSocialEffectTriggered;
-		}
-		// -------------------------------------------
-
-		Value = 5;
-		UpdateBarAppearance();
-	}
-
-	// Denne metode modtager "flaget" fra din dialog (f.eks. "good" eller "bad")
-	private void OnSocialEffectTriggered(string type)
-	{
-		if (type == "good")
-		{
-			AdjustSocialStatus(10); // Her styrer du værdien for alle "gode" valg
-		}
-		else if (type == "bad")
-		{
-			AdjustSocialStatus(-10); // Her styrer du værdien for alle "dårlige" valg
-		}
-		else if (type == "neutral")
-		{
-			AdjustSocialStatus(2);
-		}
+		CallDeferred("SyncWithStats");
 	}
 
 	public void AdjustSocialStatus(float amount)
+{
+	if (PlayerStats.Instance != null)
 	{
-		Value += amount;
-		Value = Mathf.Clamp(Value, MinValue, MaxValue);
+		PlayerStats.Instance.giv_point(amount);
+	}
+}
 
+	public void UpdateBarVisual(int currentPercent)
+	{
+		this.Value = currentPercent;
 		UpdateBarAppearance();
 	}
 
 	private void UpdateBarAppearance()
 	{
-		float lerpFactor = (float)(Value / MaxValue);
-		Color nextColor = ColorBad.Lerp(ColorGood, lerpFactor);
-		TintProgress = nextColor;
+		float factor = (float)Value / 100f;
+		factor = Mathf.Clamp(factor, 0.0f, 1.0f);
+		
+		this.TintProgress = ColorBad.Lerp(ColorGood, factor);
 	}
 
-	public void OnSocialImpactReceived(float amount) 
+	private void SyncWithStats()
 	{
-		AdjustSocialStatus(amount);
+		if (PlayerStats.Instance != null)
+		{
+			UpdateBarVisual(PlayerStats.Instance.SocialPercent);
+		}
 	}
-	
-	
-	
-	
 	
 	
 }

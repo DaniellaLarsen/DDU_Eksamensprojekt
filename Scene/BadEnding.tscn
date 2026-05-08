@@ -721,6 +721,20 @@ tile_set = SubResource("TileSet_81xtl")
 z_index = 2
 position = Vector2(1622, 1322)
 
+[node name="Border3" parent="." instance=ExtResource("9_us8wa")]
+z_index = 2
+position = Vector2(1700, 1369)
+rotation = -1.57079
+
+[node name="Border4" parent="." instance=ExtResource("9_us8wa")]
+z_index = 2
+position = Vector2(1542, 1380)
+rotation = -1.57079
+
+[node name="Border2" parent="." instance=ExtResource("9_us8wa")]
+z_index = 2
+position = Vector2(1613, 1411)
+
 [node name="Player" parent="." instance=ExtResource("10_w5e0a")]
 position = Vector2(1618, 1359)
 

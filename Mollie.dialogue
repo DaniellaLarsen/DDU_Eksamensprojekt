@@ -1,9 +1,47 @@
 ~ start
-Mollie: [Hey there!|Hello|What's up?], the weather is amazing today! Don't you think?
-- Hell no. 
-	do giv_point(-20)
-	Mollie: Oh uh.. Sorry.
-- Yes it is!
-	do giv_point(15)
-	Mollie: Have a great day! :)
+if PlayerStats.SocialPercent >= 80
+	Mollie: Oh, hi! It's so good to see you again. You've been such a blessing to this town!
+	- You're too kind, Mollie. I just love helping out.
+		Mollie: And it shows! You're literally my favorite person here.
+		do PlayerStats.giv_point(10)
+	- Ugh, don't get used to it. I'm not doing it for the fans.
+		Mollie: Oh... I thought you were different. My mistake.
+		do giv_point(-15)
+
+elif PlayerStats.SocialPercent >= 60
+	Mollie: Hello there! Are you enjoying the sun today?
+	- It’s beautiful, but not as bright as your smile!
+		Mollie: Stop it! You're making me blush.
+		do giv_point(15)
+	- It's too hot and everyone is annoying. Including you.
+		Mollie: Wow. Maybe stay inside then?
+		do giv_point(-20)
+
+elif PlayerStats.SocialPercent >= 35
+	Mollie: Uh, hi.. Can I help you with something?
+	- I was just wondering how your day is going?
+		Mollie: That's... actually very sweet of you. It's fine, thanks.
+		do giv_point(10)
+	- You can help me by moving out of my way.
+		Mollie: Excuse me? The path is wide enough, find another way!
+		do giv_point(-25)
+
+elif PlayerStats.SocialPercent >= 15
+	Mollie: Uh ... can I help you? You look... lost.
+	- I'm just trying to be a better person, one day at a time.
+		Mollie: Well, everyone has to start somewhere, I guess. Good luck.
+		do giv_point(5)
+	- I look lost? You look like you haven't looked in a mirror today.
+		Mollie: At least I have a soul. Leave me alone.
+		do giv_point(-30)
+
+else
+	Mollie: Sup. What do you want now?
+	- I know I've been difficult... I'm sorry.
+		Mollie: Words are cheap. Show me you've changed instead.
+		do giv_point(10)
+	- Nothing from you. Your presence is enough of a headache.
+		Mollie: Then keep walking. I’m not your punching bag.
+		do giv_point(-40)
+
 => END

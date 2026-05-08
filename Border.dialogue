@@ -3,11 +3,9 @@ Narrator: Oh, are you leaving the village?
 - Yes
 	Narrator: You can't leave yet, player ..
 	- But why not?
-		Narrator: You have to stay in order to understand. If you won't return, i'll have to restart the game.. 
+		Narrator: You have to stay. I won't allow you to leave. It's for your own good.
 		- Alright, i'll return.
-		- Then restart the game!
-		do RestartGame() 
-	- I'll return to the village. => END
+	- I'll return to the village. 
 - No
-	Narrator: Oh good! => END
+	Narrator: Oh good! It looks like a nice place, this... give it a chance :)
 => END

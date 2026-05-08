@@ -3,59 +3,99 @@ using System;
 
 public partial class Player : CharacterBody2D
 {
+	public static Player Instance { get; private set; }
+
 	public const float speed = 55.0f;
 	public string current_dir = "none";
 	
 	private AudioStreamPlayer2D _woodAudio;
 	private AudioStreamPlayer2D _grassAudio;
+	[Export] public AudioStreamPlayer2D DialogueSound;
 	private AnimatedSprite2D anim;
+
+
+	private VBoxContainer _questTracker;
+	private Label _questTitle;
+	private Label _questDescription;
+	private Label _goldLabel;
+	private TextureRect _pieIcon;
 
 	public override void _Ready()
 	{
-		anim = GetNode<AnimatedSprite2D>("AnimatedSprite2D");
 		
-		// Vi henter begge referencer med det samme
-		_woodAudio = GetNodeOrNull<AudioStreamPlayer2D>("WoodWalking");
-		_grassAudio = GetNodeOrNull<AudioStreamPlayer2D>("GrassWalk");
-
-		anim.Play("IdleFront");
-	}
+	_woodAudio = GetNodeOrNull<AudioStreamPlayer2D>("WoodWalking");
+	_grassAudio = GetNodeOrNull<AudioStreamPlayer2D>("GrassWalk");
 		
-	public override void _PhysicsProcess(double delta)
-{
-	PlayerMovement(delta);
+		Instance = this;
+	anim = GetNode<AnimatedSprite2D>("AnimatedSprite2D");
 
-	// Find ud af hvilken lyd vi skal bruge lige nu
-	AudioStreamPlayer2D activeAudio = GetActiveAudio();
+	
+	_questTracker = GetNodeOrNull<VBoxContainer>("Camera2D/CanvasLayer/SocialBar/HUD/QuestTracker");
+	_questTitle = GetNodeOrNull<Label>("Camera2D/CanvasLayer/SocialBar/HUD/QuestTracker/QuestTitle");
+	_questDescription = GetNodeOrNull<Label>("Camera2D/CanvasLayer/SocialBar/HUD/QuestTracker/QuestDescription");
+	_goldLabel = GetNodeOrNull<Label>("Camera2D/CanvasLayer/SocialBar/HUD/GoldLabel");
+	_pieIcon = GetNodeOrNull<TextureRect>("Camera2D/CanvasLayer/SocialBar/HUD/HotBar/PieIcon");
 
-	if (Velocity != Vector2.Zero && activeAudio != null)
+	if (_questTracker == null) 
 	{
-		if (!activeAudio.Playing)
-		{
-			activeAudio.Play();
-		}
-		
-		// Stop den anden lyd, hvis den ved en fejl spiller
-		StopInactiveAudio(activeAudio);
+		GD.Print("FEJL: Koden kunne ikke finde QuestTracker! Tjek om navnet er stavet rigtigt i Godot.");
+	}
+
+	UpdateUI();
+	}
+
+
+	public void UpdateUI()
+	{
+
+	if (_questTracker == null || _questTitle == null) return;
+
+
+	if (_goldLabel != null) _goldLabel.Text = "Guld: " + PlayerStats.Instance.Gold;
+	
+
+	if (_pieIcon != null) _pieIcon.Visible = PlayerStats.Instance.HasPie;
+
+
+	if (PlayerStats.Instance.EdmundQuestActive && !PlayerStats.Instance.EdmundQuestFinished)
+	{
+		_questTracker.Visible = true;
+		_questTitle.Text = PlayerStats.Instance.CurrentQuestTitle;
+		_questDescription.Text = PlayerStats.Instance.CurrentQuestDescription;
 	}
 	else
 	{
-		// Vi tilføjer '?' for at sikre, at vi ikke stopper noget, der ikke findes
-		_woodAudio?.Stop();
-		_grassAudio?.Stop();
+		_questTracker.Visible = false;
 	}
-}
+	}
+
+	public override void _PhysicsProcess(double delta)
+	{
+		PlayerMovement(delta);
+		HandleWalkingAudio();
+	}
+
+	private void HandleWalkingAudio()
+	{
+		AudioStreamPlayer2D activeAudio = GetActiveAudio();
+
+		if (Velocity != Vector2.Zero && activeAudio != null)
+		{
+			if (!activeAudio.Playing) activeAudio.Play();
+			StopInactiveAudio(activeAudio);
+		}
+		else
+		{
+			_woodAudio?.Stop();
+			_grassAudio?.Stop();
+		}
+	}
 
 	private AudioStreamPlayer2D GetActiveAudio()
 	{
 		string sceneName = GetTree().CurrentScene.Name;
-		
-		// DEBUG: Dette vil skrive i din konsol, hvad scenen REELT hedder
-		// GD.Print("DEBUG: Scenen hedder: " + sceneName);
-
 		if (sceneName == "HouseInside") return _woodAudio;
 		if (sceneName == "World") return _grassAudio;
-		
 		return null;
 	}
 
@@ -65,7 +105,6 @@ public partial class Player : CharacterBody2D
 		else _woodAudio?.Stop();
 	}
 
-	// Din PlayerMovement og PlayAnimation herunder (behold dem som de er)
 	public void PlayerMovement(double delta)
 	{
 		Vector2 newVelocity = Vector2.Zero;
@@ -85,53 +124,26 @@ public partial class Player : CharacterBody2D
 		else if (current_dir == "up") { anim.Play(movement == 1 ? "WalkBack" : "IdleBack"); }
 		else if (current_dir == "down") { anim.Play(movement == 1 ? "WalkFront" : "IdleFront"); }
 	}
-	
-	
-	
+
 	public void giv_point(int amount)
-{
-	SocialBar.Instance.AdjustSocialStatus(amount);
-}
-	
-	
-	
-	
-	
-	
-	// Dine andre variabler (Speed, Animations osv.) herover...
+	{
+		SocialBar.Instance.AdjustSocialStatus(amount);
+	}
 
 	public override void _Input(InputEvent @event)
 	{
-		// Vi lytter efter ESC-tasten
-		if (@event.IsActionPressed("ui_cancel"))
-		{
-			TogglePauseMenu();
-		}
+		if (@event.IsActionPressed("ui_cancel")) TogglePauseMenu();
 	}
 
 	private void TogglePauseMenu()
 	{
-		// Vi henter menuen fra Autoload (root). 
-		// Vi bruger GetNodeOrNull for at undgå at spillet crasher hvis den mangler.
 		var menu = GetNodeOrNull<CanvasLayer>("/root/EscTabMenu");
+		if (menu == null) return;
 
-		if (menu == null)
-		{
-			GD.Print("FEJL: Kunne ikke finde EscTabMenu i Autoload. Tjek dine Project Settings!");
-			return;
-		}
-
-		// Skift pause-status (hvis sand, bliver den falsk - og omvendt)
 		bool newPauseState = !GetTree().Paused;
-		
 		GetTree().Paused = newPauseState;
 		menu.Visible = newPauseState;
-
-		// Debug besked i bunden af Godot så du kan se det virker
-		GD.Print("Spillet er pauset: " + newPauseState);
 	}
-	
-	
 	
 	
 	

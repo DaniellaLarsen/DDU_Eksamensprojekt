@@ -1,10 +1,24 @@
 ~ start
-Billie: [[Hi!|Hello!|Howdy!]], are you new here?
-- Yes, i just moved here.
-	do giv_point(15)
-	Billie: Oh it's lovely to meet you! Welcome to town :)
-- Obviously i'm new here? 
-	do giv_point(-15)
-	Billie: .. Uh, have a good day..
-- Leave. => END
+if PlayerStats.SocialPercent >= 80
+	Billie: Welcome!
+
+elif PlayerStats.SocialPercent >= 60
+	Billie: Hello there!
+
+elif PlayerStats.SocialPercent >= 50
+	Billie: What's up?
+
+elif PlayerStats.SocialPercent >= 35
+	Billie: Hey!
+
+elif PlayerStats.SocialPercent >= 25
+	Billie: Hi
+
+elif PlayerStats.SocialPercent >= 15
+	Billie: Uh ... 
+
+else
+	Billie: Sup
+
+
 => END

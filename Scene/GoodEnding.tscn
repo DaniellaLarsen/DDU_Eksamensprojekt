@@ -1045,5 +1045,5 @@ tile_set = SubResource("TileSet_ineih")
 position = Vector2(404, 359)
 
 [node name="DialogueTrigger" parent="." instance=ExtResource("5_15gfs")]
-position = Vector2(411, 297)
+position = Vector2(394, 328)
 DialogueResource = ExtResource("6_fu6kh")

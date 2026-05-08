@@ -7,13 +7,24 @@ public partial class Npc : CharacterBody2D
 
 	public override void _Ready()
 	{
-		// Vi henter referencen til din AnimatedSprite2D
+
 		_anim = GetNode<AnimatedSprite2D>("AnimatedSprite2D");
 		
-		// Start animationen med det samme
+
 		if (_anim != null)
 		{
 			_anim.Play("IdleFront");
 		}
 	}
+	
+	public void giv_point(float amount)
+{
+
+	if (PlayerStats.Instance != null)
+	{
+		PlayerStats.Instance.giv_point((int)amount);
+	}
+}
+	
+	
 }

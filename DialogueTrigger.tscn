@@ -3,7 +3,7 @@
 [ext_resource type="Script" uid="uid://b85ck5inw4y73" path="res://Script/DialogueTrigger.cs" id="1_x7upy"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_l2lxe"]
-radius = 11.0454
+radius = 16.0
 
 [node name="DialogueTrigger" type="Area2D"]
 script = ExtResource("1_x7upy")

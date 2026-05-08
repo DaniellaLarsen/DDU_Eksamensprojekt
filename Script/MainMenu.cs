@@ -3,7 +3,7 @@ using System;
 
 public partial class MainMenu : Control
 {
-	// Svarer til _ready()
+
 	public override void _Ready()
 	{
 	}

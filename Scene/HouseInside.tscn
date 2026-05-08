@@ -1,11 +1,10 @@
-[gd_scene load_steps=14 format=4 uid="uid://blyaam281t8j6"]
+[gd_scene load_steps=13 format=4 uid="uid://blyaam281t8j6"]
 
 [ext_resource type="Texture2D" uid="uid://ct5rai0bvrm37" path="res://Assets/walls_floor.png" id="1_lavel"]
 [ext_resource type="Texture2D" uid="uid://b3afbr0np0a02" path="res://addons/interiors_demo.png" id="3_5gbph"]
 [ext_resource type="PackedScene" uid="uid://53qwlew5fkhd" path="res://Scene/SceneSwitcher.tscn" id="3_r0ajv"]
 [ext_resource type="PackedScene" uid="uid://b7yfvrj3jmjdx" path="res://Scene/player.tscn" id="4_msvbq"]
 [ext_resource type="PackedScene" uid="uid://pa6tl3s8tx32" path="res://DialogueTrigger.tscn" id="5_78rvj"]
-[ext_resource type="Resource" uid="uid://c3qwuqabsetgy" path="res://Dialogue/Door.dialogue" id="6_4x7gh"]
 [ext_resource type="Resource" uid="uid://bqerw0gckj6hj" path="res://Dialogue/Welcome.dialogue" id="7_5gbph"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_fae5f"]
@@ -461,9 +460,5 @@ TargetSpawnPoint = Vector2(1470, 777)
 position = Vector2(364, 494)
 
 [node name="DialogueTrigger" parent="." instance=ExtResource("5_78rvj")]
-position = Vector2(296, 384)
+position = Vector2(304, 400)
 DialogueResource = ExtResource("7_5gbph")
-
-[node name="DialogueTrigger2" parent="." instance=ExtResource("5_78rvj")]
-position = Vector2(344, 416)
-DialogueResource = ExtResource("6_4x7gh")

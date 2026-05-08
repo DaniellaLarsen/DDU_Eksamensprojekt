@@ -7,7 +7,7 @@
 [ext_resource type="Script" uid="uid://d2luff21yof2k" path="res://Script/SocialBar.cs" id="7_p6qlh"]
 [ext_resource type="Script" uid="uid://bwbnxobwnvx6b" path="res://Scene/DialogueEffects.cs" id="8_2sw5t"]
 [ext_resource type="AudioStream" uid="uid://ers3wttroerf" path="res://SoundEffect/WoodWalking.mp3" id="9_c68nv"]
-[ext_resource type="Script" uid="uid://ch54ti8wk2wfq" path="res://Scene/GoldLabel.cs" id="9_ij4jb"]
+[ext_resource type="AudioStream" uid="uid://dfh3v6vik0ueo" path="res://addons/typing.mp3" id="9_ij4jb"]
 [ext_resource type="AudioStream" uid="uid://bb0165s5hxmeu" path="res://SoundEffect/GrassWalk.mp3" id="10_c68nv"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_kelma"]
@@ -249,7 +249,7 @@ offset_bottom = -605.0
 grow_vertical = 0
 min_value = -100.0
 texture_progress = ExtResource("6_p6qlh")
-tint_progress = Color(0.498039, 0.0941176, 0.196078, 1)
+tint_progress = Color(0.739052, 0.61085, 0.435322, 1)
 script = ExtResource("7_p6qlh")
 ColorBad = Color(0.873076, 0.342741, 0.0998124, 1)
 
@@ -268,20 +268,24 @@ offset_bottom = 23.0
 
 [node name="HotBar" type="HBoxContainer" parent="Camera2D/CanvasLayer/HUD"]
 layout_mode = 0
-offset_right = 40.0
-offset_bottom = 40.0
+offset_left = 130.0
+offset_top = -11.0
+offset_right = 866.0
+offset_bottom = 725.0
 
-[node name="PieIcon" type="TextureRect" parent="Camera2D/CanvasLayer/HUD"]
+[node name="QuestTracker" type="VBoxContainer" parent="Camera2D/CanvasLayer/HUD"]
+modulate = Color(0.808998, 0.808998, 0.808998, 1)
 layout_mode = 0
-offset_right = 40.0
-offset_bottom = 40.0
+offset_left = -145.0
+offset_top = -7.0
+offset_right = 57.0
+offset_bottom = 43.0
 
-[node name="Label" type="Label" parent="."]
-offset_left = 906.0
-offset_top = 14.0
-offset_right = 1142.0
-offset_bottom = 180.0
-script = ExtResource("9_ij4jb")
+[node name="QuestTitle" type="Label" parent="Camera2D/CanvasLayer/HUD/QuestTracker"]
+layout_mode = 2
+
+[node name="QuestDescription" type="Label" parent="Camera2D/CanvasLayer/HUD/QuestTracker"]
+layout_mode = 2
 
 [node name="DialogueEffects" type="Node" parent="."]
 script = ExtResource("8_2sw5t")
@@ -294,5 +298,9 @@ pitch_scale = 1.27
 [node name="GrassWalk" type="AudioStreamPlayer2D" parent="."]
 stream = ExtResource("10_c68nv")
 volume_db = 1.5
+
+[node name="DialogueSound" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("9_ij4jb")
+volume_db = 1.0
 
 [connection signal="SocialImpact" from="DialogueEffects" to="Camera2D/CanvasLayer/SocialBar" method="AdjustSocialStatus"]

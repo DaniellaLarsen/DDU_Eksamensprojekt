@@ -1370,7 +1370,7 @@ position = Vector2(616.875, 347.25)
 scale = Vector2(2.27824, 2.30099)
 sprite_frames = SubResource("SpriteFrames_2qkjn")
 autoplay = "default"
-frame_progress = 0.677776
+frame_progress = 0.553545
 
 [node name="VBoxContainer" type="VBoxContainer" parent="."]
 layout_mode = 1

@@ -13,14 +13,15 @@ offset_bottom = 656.0
 texture_filter = 1
 offset_left = 376.0
 offset_top = 152.0
-offset_right = 1021.0
-offset_bottom = 591.0
+offset_right = 797.0
+offset_bottom = 410.0
+size_flags_horizontal = 4
 theme_override_font_sizes/font_size = 18
 text = "Welcome, player.
-I'm excited to follow along your new path.
 
 Keep an eye on your socialbar in the top corner. 
-Your choices will have actions. 
+
+Your choices will have consequences.
 
 Press continue when you're ready.
 
